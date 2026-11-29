@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Kajetan R. Gulaj
+# Created: 2026-11-30
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wind_tunnel"
+version = "0.1.0"
+description = "Low-speed wind tunnel test: 2D XFoil airfoil simulation and analysis"
+requires-python = ">=3.14"
+license = "GPL-3.0-or-later"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --import-mode=importlib"
+pythonpath = ["src", "."]
+
+[tool.mypy]
+python_version = "3.14"
+files = ["src", "scripts", "tests"]
+mypy_path = "src"
+strict = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+explicit_package_bases = true

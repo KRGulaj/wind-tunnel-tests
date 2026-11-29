@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Kajetan R. Gulaj
+# Created: 2026-11-30
+#
+# Recreate: C:\ProgramData\miniforge3\Scripts\conda.exe env create -f environment.yml
+# `xfoil` is built from externals/xfoil-python after the env exists.
+
+name: wind_tunnel
+
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  - python =3.14
+  - pip
+  - pip:
+      - matplotlib
+      - mypy
+      - numpy
+      - pandas
+      - pymupdf
+      - pytest
+      - scipy
+      - setuptools
+      - wheel
